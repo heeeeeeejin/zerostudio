@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Store | 매장 소개 및 위치</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 공통 스타일 */
+        body { font-family: 'Noto Sans KR', sans-serif; color: #333; background-color: #f9fdfa; padding-top: 76px; }
+        :root { 
+            --brand-green: #4BAF50; 
+            --brand-dark: #2E7D32; 
+            --brand-light: #E8F5E9; 
+        }
+        
+        /* 네비게이션 */
+        .navbar { padding: 1rem 0; background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px); }
+        .navbar-brand { font-size: 24px; font-weight: 700; color: var(--brand-dark) !important; }
+        .nav-link { color: #555 !important; font-weight: 500; margin: 0 5px; transition: color 0.3s; }
+        .nav-link:hover { color: var(--brand-green) !important; }
+
+        /* 섹션 공통 */
+        .section-title { font-weight: 700; margin-bottom: 30px; color: #222; }
+
+        /* Store 소개 헤더 */
+        .store-header { background-color: #EAFBF3; padding: 60px 0; margin-bottom: 50px; }
+        .store-header h1 { font-size: 2.5rem; font-weight: 700; }
+        .header-highlight { color: var(--brand-dark); font-weight: 700; font-size: 1.2rem; display: block; margin-bottom: 10px; }
+
+
+        /* Store 특징 카드 */
+        .info-card-box { 
+            transition: 0.3s; 
+            border: 1px solid #e9ecef;
+            border-radius: 20px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        .info-card-box:hover { 
+            transform: translateY(-3px); 
+            border-color: var(--brand-green) !important; 
+        }
+
+        /* 질문 배경 섹션 */
+        .question-bg {
+            background: linear-gradient(135deg, #f0fdf9 0%, #e0f2f1 100%);
+            border-radius: 20px;
+            padding: 60px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        /* 수정: 질문 텍스트 크기 확대 */
+        .question-bg .badge { font-size: 1.1rem; padding: 10px 20px; }
+        
+        /* 위치 검색 섹션 */
+        .map-wrapper {
+            background-color: #E6F3FF; 
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            height: 100%;
+            min-height: 500px;
+        }
+        .map-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 검색 및 목록 스타일 */
+        .search-container { position: relative; border-bottom: 2px solid var(--brand-dark); padding-bottom: 5px; margin-bottom: 30px;}
+        .search-container input { border: none; padding-right: 30px; }
+        .search-container i { position: absolute; right: 0; top: 5px; color: #666; }
+        .status-list h5 { color: #222; font-weight: 700; border-left: 4px solid var(--brand-green); padding-left: 10px; margin-bottom: 15px;}
+        .store-item { padding: 10px 0; border-bottom: 1px dashed #eee; transition: background-color 0.3s; cursor: pointer;}
+        .store-item:hover { background-color: #eafbf3; }
+        .store-item:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <i class="fa-solid fa-leaf me-2 text-success"></i>Zerofood Studio
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="guide.html">Zero 가이드</a></li>
+                <li class="nav-item"><a class="nav-link" href="ranking.html">이달의 랭킹</a></li>
+                <li class="nav-item"><a class="nav-link" href="recipe.html">레시피</a></li>
+                <li class="nav-item"><a class="nav-link active fw-bold text-success" href="store.html">제로스토어</a></li> 
+                <li class="nav-item"><a class="nav-link" href="community.html">커뮤니티</a></li> 
+            </ul>
+            <a href="login.html" class="btn btn-outline-success ms-3 rounded-pill px-4">로그인</a>
+        </div>
+    </div>
+</nav>
+
+<header class="store-header text-center" id="store-intro">
+    <div class="container">
+        <span class="header-highlight">대한민국 최초의 저당/저칼로리 전문 편의점</span>
+        <h1 class="fw-bold mb-3">제로푸드 전문 스토어, Zerofood Studio</h1>
+        <p class="lead text-muted mb-4">2024년 7월, 서울 상봉동에서 첫 출발하여 MZ 소비자를 겨냥한<br>다이어트와 헬스를 위한 최고의 오프라인 스토어입니다.</p>
+        
+        <a href="https://zerostore.kr/" target="_blank" class="btn btn-success btn-lg rounded-pill px-5 py-2 fw-bold">
+            공식 홈페이지 바로가기 <i class="fa-solid fa-external-link-alt ms-2"></i>
+        </a>
+    </div>
+</header>
+
+<section class="container py-5">
+    <div class="question-bg text-center">
+        <h2 class="section-title mb-4">Zerofood Studio는 간단한 질문에서부터 시작되었습니다.</h2>
+        <p class="text-muted fs-5 mb-5">
+            "저칼로리 간식, 꼭 맨날 온라인에서만 사야 할까?" <br>
+            "한입 거리라도 죄책감 없이 즐길 수는 없을까?"
+        </p>
+        <div class="row g-3 justify-content-center">
+            <div class="col-sm-4"><span class="badge bg-dark text-white rounded-pill p-3">저당 간식도 집 앞에서 살 수 없을까?</span></div>
+            <div class="col-sm-4"><span class="badge bg-success text-white rounded-pill p-3">다이어트와 헬스를 먹으면서 할 수 있을까?</span></div>
+            <div class="col-sm-4"><span class="badge bg-dark text-white rounded-pill p-3">저당 고단백 식품은 비싸지 않나?</span></div>
+        </div>
+    </div>
+</section>
+
+
+<section class="container py-5 mt-5">
+    <div class="text-center mb-5">
+        <h2 class="section-title">Zerofood Studio의 핵심 가치</h2>
+        <p class="text-muted">우리가 고객에게 약속하는 3가지</p>
+    </div>
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="text-center p-4 h-100 bg-white rounded-4 shadow-sm info-card-box">
+                <i class="fa-solid fa-cloud-meatball fa-3x text-success mb-3"></i>
+                <h4 class="fw-bold">800가지가 넘는 다이어터들의 천국</h4>
+                <p class="text-muted small">80여 개의 제로 전문 유통사와 협업하여 <br>업계에서 가장 Hot한 제품군을 취급합니다.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center p-4 h-100 bg-white rounded-4 shadow-sm info-card-box">
+                <i class="fa-solid fa-sack-dollar fa-3x text-danger mb-3"></i>
+                <h4 class="fw-bold">날로 사도, 온라인보다 싸게</h4>
+                <p class="text-muted small">본사 물류 마진을 포기하고 오프라인 최저가 판매를 고수하며,<br>지점 수익을 고려한 단가 조정을 지속합니다.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center p-4 h-100 bg-white rounded-4 shadow-sm info-card-box">
+                <i class="fa-solid fa-calendar-check fa-3x text-primary mb-3"></i>
+                <h4 class="fw-bold">지속성을 보장하는 다양한 이벤트</h4>
+                <p class="text-muted small">무인 매장에서 없었던 1+1, 2+1 등 오프라인 단독 프로모션을 기획하여,<br>재방문 유도를 위해 노력하고 있습니다.</p>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-5">
+        <a href="#store-map" class="btn btn-dark rounded-pill px-4 py-2">
+            가까운 매장 위치 바로 확인하기 <i class="fa-solid fa-arrow-down ms-2"></i>
+        </a>
+    </div>
+</section>
+
+
+<section id="store-map" class="container py-5 mt-5">
+    
+    <div class="text-center">
+        <h2 class="section-title">📍 전국 매장위치 검색</h2>
+        <p class="lead text-muted mb-5">가까운 Zerofood Studio 매장을 찾아 방문해보세요.</p>
+    </div>
+    
+    <div class="row g-5">
+        
+        <div class="col-md-5">
+            
+            <div class="search-container mb-5">
+                <input type="text" class="form-control" placeholder="우리동네 매장검색 (예: 상봉, 영등포)">
+                <i class="fa-solid fa-search"></i>
+            </div>
+            
+            <div class="status-list">
+                <h5 class="text-success mb-4">실시간 오픈 현황판 (<span class="text-danger">오픈 완료</span> 매장 144개)</h5>
+                
+                <div class="list-group list-group-flush border-top border-bottom">
+                    <div class="store-item d-flex justify-content-between align-items-center">
+                        <div><h6 class="mb-0 fw-bold">영등포로터리점</h6><p class="small text-muted mb-0">149호점 (1.2km)</p></div>
+                        <span class="badge bg-success small py-2">오픈 예정</span>
+                    </div>
+                    <div class="store-item d-flex justify-content-between align-items-center">
+                        <div><h6 class="mb-0 fw-bold">경복궁점</h6><p class="small text-muted mb-0">148호점 (0.5km)</p></div>
+                        <span class="badge bg-danger small py-2">오픈 완료</span>
+                    </div>
+                    <div class="store-item d-flex justify-content-between align-items-center">
+                        <div><h6 class="mb-0 fw-bold">망원삼성디모데점</h6><p class="small text-muted mb-0">137호점 (3.4km)</p></div>
+                        <span class="badge bg-danger small py-2">오픈 완료</span>
+                    </div>
+                    <div class="store-item d-flex justify-content-between align-items-center">
+                        <div><h6 class="mb-0 fw-bold">배곧점</h6><p class="small text-muted mb-0">145호점 (5.1km)</p></div>
+                        <span class="badge bg-danger small py-2">오픈 완료</span>
+                    </div>
+                    <div class="store-item d-flex justify-content-between align-items-center">
+                        <div><h6 class="mb-0 fw-bold">송도신도시점</h6><p class="small text-muted mb-0">147호점 (2.8km)</p></div>
+                        <span class="badge bg-danger small py-2">오픈 완료</span>
+                    </div>
+                    </div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="col-md-7">
+            <div class="map-wrapper">
+                <img src="zero_map.jpg" alt="전국 제로스토어 매장 지도 이미지" class="map-image">
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+
+<footer class="text-center text-muted py-5 bg-light border-top">
+    <div class="container">
+        <p class="small mb-0">© 2025 Zerofood Studio. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

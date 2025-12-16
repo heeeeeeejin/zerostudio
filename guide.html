@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Guide | 올바른 소비</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 공통 스타일 */
+        body { font-family: 'Noto Sans KR', sans-serif; color: #333; background-color: #f9fdfa; padding-top: 76px; }
+        :root { --brand-green: #4BAF50; --brand-dark: #2E7D32; }
+        .navbar { padding: 1rem 0; background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px); }
+        .navbar-brand { font-size: 24px; font-weight: 700; color: var(--brand-dark) !important; }
+        .nav-link { color: #555 !important; font-weight: 500; margin: 0 5px; }
+        .nav-link:hover { color: var(--brand-green) !important; }
+        
+        /* 가이드 페이지 전용 스타일 */
+        .guide-header { background-color: #EAFBF3; padding: 60px 0; margin-bottom: 50px; }
+        .progress { height: 25px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; background-color: #e9ecef; }
+        .card-box { 
+            border-radius: 20px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08); 
+            border: 1px solid #f0f0f0; 
+            background: white; 
+            height: 100%;
+        }
+        .section-title { font-weight: 700; margin-bottom: 30px; color: #222; }
+        .info-item { 
+            border: 1px solid #eee; 
+            border-radius: 15px; 
+            padding: 20px; 
+            transition: all 0.2s; 
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .info-item:hover { 
+            border-color: var(--brand-green); 
+            background-color: #F8FFF8; 
+            transform: translateY(-2px);
+        }
+        /* Fact Check 섹션 스타일 */
+        .fact-check-box {
+            background-color: #fff; 
+            border-left: 5px solid var(--brand-dark);
+            border-radius: 10px; 
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .fact-check-box h3 {
+            color: var(--brand-dark);
+        }
+        .fact-check-box .fs-5 {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <i class="fa-solid fa-leaf me-2 text-success"></i>Zerofood Studio
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link text-success fw-bold" href="guide.html">Zero 가이드</a></li>
+                <li class="nav-item"><a class="nav-link" href="ranking.html">이달의 랭킹</a></li>
+                <li class="nav-item"><a class="nav-link" href="recipe.html">레시피</a></li>
+                <li class="nav-item"><a class="nav-link" href="store.html">제로스토어</a></li>
+                <li class="nav-item"><a class="nav-link" href="community.html">커뮤니티</a></li>
+            </ul>
+            <a href="login.html" class="btn btn-outline-success ms-3 rounded-pill px-4">로그인</a>
+        </div>
+    </div>
+</nav>
+
+<header class="guide-header text-center">
+    <div class="container">
+        <span class="badge bg-success rounded-pill px-3 py-2 mb-3">Smart Consumer</span>
+        <h1 class="fw-bold mb-3">똑똑한 '제로' 식품 소비 가이드</h1>
+        <p class="lead text-muted">최신 연구 기반, 제로 식품 속 대체 감미료의 긍정 및 부정적 측면을 심층 분석합니다.</p>
+    </div>
+</header>
+
+<div class="container pb-5">
+    
+    <h2 class="section-title text-center mb-5"><i class="fa-solid fa-lightbulb text-success me-2"></i>제로 식품의 오해와 진실 (FACT CHECK)</h2>
+    
+    <div class="fact-check-box mb-5">
+        <h3 class="fw-bold mb-3"><i class="fa-solid fa-circle-question me-2"></i> 제로 슈거는 정말 '0 칼로리'일까요?</h3>
+        <p class="fs-5 mb-3">
+            '제로 슈거'는 설탕이 첨가되지 않았다는 의미이며, 여전히 <strong>대체 감미료</strong>(당알코올, 기타 감미료 등)를 포함합니다. 
+            따라서 <strong><span class="text-danger fw-bold text-decoration-underline">법적 기준상 칼로리가 0이 아닐 수 있고, 일부 성분은 혈당에도 미약하게 영향을 미칠 수 있습니다.</span></strong>
+        </p>
+        <div class="alert alert-light border mt-3 mb-0 small">
+            <i class="fa-solid fa-info-circle me-2"></i>
+            법적 기준:국내외 규정상 식품 100g 또는 100ml당 당류가 0.5g 미만일 경우 "무가당" 또는 "제로 슈거"로 표기 가능합니다.
+        </div>
+    </div>
+
+    <h3 class="fw-bold mb-4 mt-5"><i class="fa-solid fa-vial-circle-check text-success me-2"></i>주요 대체당 성분별 주의사항</h3>
+    
+    <div class="row g-4 mb-5">
+        
+        <div class="col-lg-6">
+            <div class="card-box p-4">
+                <h4 class="fw-bold mb-3"><i class="fa-solid fa-stomach text-warning me-2"></i>말티톨 (Maltitol)</h4>
+                <p class="text-muted">무설탕 초콜릿, 젤리류에 사용. 설탕 대비 단맛은 60~70% 수준.</p>
+                <hr>
+                
+                <h6 class="fw-bold text-danger">주요 부작용: 위장 장애 및 복통</h6>
+                <ul class="text-muted small ps-3">
+                    <li>말티톨은 고포드맵(High FODMAP) 식품에 해당합니다.</li>
+                    <li>장에서 잘 흡수되지 않아 가스, 복통, 설사 등의 증세를 유발하기 쉽습니다.</li>
+                    <li>장이 예민하거나 과민성 장 증후군(IBS)이 있는 사람은 하루 10g이하 섭취를 권장합니다.</li>
+                    <li>혈당 지수(GI)가 다른 대체당에 비해 높아 당뇨 환자는 특히 주의해야 합니다.</li>
+                </ul>
+                
+                <div class="mt-4">
+                    <label class="fw-bold mb-2">혈당 지수 (GI) 비교</label>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-danger" style="width: 68%">설탕 (68)</div>
+                    </div>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-warning text-dark" style="width: 45%">말티톨 (35~52)</div>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" style="width: 5%">알룰로스/에리스리톨 (0~1)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card-box p-4">
+                <h4 class="fw-bold mb-3"><i class="fa-solid fa-heart-pulse text-danger me-2"></i>에리스리톨 & 자일리톨</h4>
+                <p class="text-muted">주로 제로 음료(에리스리톨), 껌/구강 제품(자일리톨)에 사용.</p>
+                <hr>
+                
+                <h6 class="fw-bold text-danger">최신 연구 결과: 심혈관 질환 위험 가능성</h6>
+                <div class="mb-3">
+                    <strong class="d-block mb-1">에리스리톨 (Erythritol)</strong>
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li>혈액 내 에리스리톨 농도가 높을 경우, 혈소판 응집을 유도하여 혈전 형성 및 심근경색/뇌졸중 위험을 높일 수 있다는 연구 결과가 발표되었습니다.</li>
+                        <li>장내 흡수율이 낮아 체내 순환계에 오래 남아있는 특성 때문으로 분석됩니다.</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <strong class="d-block mb-1">자일리톨 (Xylitol)</strong>
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li>자일리톨 역시 고용량 섭취가 지속될 경우 혈소판 활성화에 기여하여 심혈관 질환 위험과 연관될 수 있다는 가능성이 제기되었습니다.</li>
+                        <li>충치 예방 효과는 좋지만, 고용량 섭취는 지양하는 것이 좋습니다.</li>
+                    </ul>
+                </div>
+
+                <div class="alert alert-info mt-4 small mb-0">
+                    <i class="fa-solid fa-flask me-2"></i>
+                    참고: 이는 '가능성'을 제기하는 연구 결과이며, 일반적인 섭취량에서는 안전성이 입증된 성분입니다. 과도한 양을 장기간 섭취하는 것을 경계해야 합니다.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <h3 class="fw-bold mb-4 mt-5"><i class="fa-solid fa-handshake text-success me-2"></i>건강하게 제로 식품을 즐기는 방법</h3>
+    
+    <div class="row g-4">
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="info-item h-100">
+                <h5 class="fw-bold"><i class="fa-solid fa-glass-water text-dark me-2"></i> 제로 음료 대신 물</h5>
+                <p class="text-muted small mb-0">단맛이 나는 음료를 물처럼 마시는 습관 대신, 일반 물을 충분히 마시고 단맛에 대한 의존도를 낮추는 것이 장기적인 건강에 좋습니다.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="info-item h-100">
+                <h5 class="fw-bold"><i class="fa-solid fa-calculator text-dark me-2"></i> 무제한 섭취는 금물</h5>
+                <p class="text-muted small mb-0">제로 칼로리여도 과도한 섭취는 식욕 증가, 갈증, 단맛 중독을 유발할 수 있습니다. 일반 식품과 동일하게 양을 조절하여 섭취하세요.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="info-item h-100">
+                <h5 class="fw-bold"><i class="fa-solid fa-user-shield text-dark me-2"></i> 복부 불편감이 있다면</h5>
+                <p class="text-muted small mb-0">소화가 잘 안 되는 말티톨과 같은 당알코올 성분을 확인하세요. 장이 예민하거나 복부 팽만감을 자주 느낀다면 섭취량을 극히 제한해야 합니다.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="text-center text-muted py-5 bg-light border-top">
+    <div class="container">
+        <p class="small mb-0">© 2025 Zerofood Studio. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

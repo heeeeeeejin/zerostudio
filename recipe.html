@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zerofood Studio | 제로 레시피</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 공통 스타일 */
+        body { font-family: 'Noto Sans KR', sans-serif; color: #333; background-color: #f9fdfa; padding-top: 76px; }
+        :root { --brand-green: #4BAF50; --brand-dark: #2E7D32; }
+        .navbar { padding: 1rem 0; background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px); }
+        .navbar-brand { font-size: 24px; font-weight: 700; color: var(--brand-dark) !important; }
+        .nav-link { color: #555 !important; font-weight: 500; margin: 0 5px; }
+        .nav-link:hover { color: var(--brand-green) !important; }
+
+        /* 레시피 카드 스타일 */
+        .recipe-card { border: none; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s; background: white; height: 100%; }
+        .recipe-card-link { text-decoration: none; color: inherit; display: block; height: 100%; }
+        .recipe-card-link:hover .recipe-card { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card-img-wrapper { height: 200px; overflow: hidden; background-color: #f0f0f0; }
+        .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .recipe-meta-item { font-size: 0.85rem; color: #666; }
+        
+        /* 레시피 작성 버튼 섹션 */
+        .recipe-action-bar { background-color: #EAFBF3; padding: 20px; border-radius: 10px; margin-bottom: 30px;}
+        
+        /* 모달 스타일 */
+        .modal-header { border-bottom: none; }
+        
+        /* 드롭다운 메뉴 스타일 */
+        .form-select-sm { padding-top: 0.25rem; padding-bottom: 0.25rem; padding-left: 0.5rem; font-size: 0.875rem; border-radius: 0.25rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <i class="fa-solid fa-leaf me-2 text-success"></i>Zerofood Studio
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="guide.html">Zero 가이드</a></li>
+                <li class="nav-item"><a class="nav-link" href="ranking.html">이달의 랭킹</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold text-success" href="recipe.html">레시피</a></li>
+                <li class="nav-item"><a class="nav-link" href="store.html">제로스토어</a></li>
+                <li class="nav-item"><a class="nav-link" href="community.html">커뮤니티</a></li> 
+            </ul>
+            <a href="login.html" class="btn btn-outline-success ms-3 rounded-pill px-4">로그인</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container" style="padding-top: 50px;">
+    
+    <h1 class="fw-bold mb-3"><i class="fa-solid fa-kitchen-set text-warning me-2"></i> Zero Hacking Recipe</h1>
+    <p class="lead text-muted mb-5">제로푸드를 활용한 나만의 특별한 레시피를 공유하고 새로운 맛을 발견하세요!</p>
+
+    <div class="recipe-action-bar d-flex justify-content-between align-items-center">
+        <h4 class="fw-bold m-0 text-success"><i class="fa-solid fa-pencil-alt me-2"></i> 레시피 챌린지</h4>
+        <button type="button" class="btn btn-success rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#recipeModal">
+            <i class="fa-solid fa-plus me-2"></i> 나만의 제로 레시피 등록
+        </button>
+    </div>
+
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h5 class="fw-bold m-0">총 <span class="text-success">12</span>개 레시피</h5>
+        </div>
+        <div class="col-md-6 d-flex justify-content-end">
+            <select class="form-select form-select-sm w-auto me-3" id="sortSelect">
+                <option selected>최신순</option>
+                <option>인기순 (조회수)</option>
+                <option>평점순</option>
+            </select>
+            <select class="form-select form-select-sm w-auto" id="categorySelect">
+                <option selected>전체 카테고리</option>
+                <option>식사/메인</option>
+                <option>간식/베이커리</option>
+                <option>음료/주류</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="row g-4 pb-5">
+        
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_1.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-primary mb-2">음료</span>
+                        <h5 class="fw-bold">제로 라임 민트 에이드</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> Zeromaster</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 10분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 쉬움</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_2.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-warning text-dark mb-2">베이커리</span>
+                        <h5 class="fw-bold">노버터 저당 초코 브라우니</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> SweetZero</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 30분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 보통</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.5</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_3.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-danger mb-2">식사</span>
+                        <h5 class="fw-bold">제로 올리고당 떡볶이</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> 다이어터K</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 20분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 쉬움</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_4.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-info mb-2">식사</span>
+                        <h5 class="fw-bold">제로 곤약 미역국</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> Health_Blogger</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 45분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 보통</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.3</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_5.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-secondary mb-2">음료</span>
+                        <h5 class="fw-bold">무설탕 콜드브루 라떼</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> CoffeeLover</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 5분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 쉬움</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_6.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-primary mb-2">식사</span>
+                        <h5 class="fw-bold">저탄수 컬리플라워 피자</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> KetoChef</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 50분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 어려움</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.4</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_7.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-success mb-2">베이커리</span>
+                        <h5 class="fw-bold">프로틴 녹차 머핀</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> GymFoodie</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 25분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 보통</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.6</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_8.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-danger mb-2">간식</span>
+                        <h5 class="fw-bold">제로 콜라 젤리</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> Simple_Cook</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 60분 (냉장)</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 쉬움</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.2</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_9.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-info mb-2">소스</span>
+                        <h5 class="fw-bold">저칼로리 수제 마요네즈</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> SauceKing</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 15분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 보통</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_10.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-warning text-dark mb-2">식사</span>
+                        <h5 class="fw-bold">밥 없는 키토 김밥</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> LowCarber</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 35분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 보통</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_11.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-danger mb-2">간식</span>
+                        <h5 class="fw-bold">에어프라이어 저당 츄러스</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> HomeBaker</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 20분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 쉬움</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.5</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <a href="#" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-img-wrapper" style="background-image: url('recipe_12.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="p-3">
+                        <span class="badge bg-primary mb-2">음료/디저트</span>
+                        <h5 class="fw-bold">제로 슈가 팥빙수</h5>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-user me-1"></i> SummerZero</span>
+                            <span><i class="fa-solid fa-clock me-1"></i> 10분</span>
+                        </div>
+                        <div class="d-flex justify-content-between recipe-meta-item">
+                            <span><i class="fa-solid fa-level-up-alt me-1"></i> 난이도: 쉬움</span>
+                            <span><i class="fa-solid fa-star text-warning me-1"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+    </div>
+    
+    <nav class="mt-3">
+        <ul class="pagination justify-content-center">
+            <li class="page-item disabled"><a class="page-link" href="#">이전</a></li>
+            <li class="page-item active"><a class="page-link bg-success border-success" href="#">1</a></li>
+            <li class="page-item"><a class="page-link text-dark" href="#">2</a></li>
+            <li class="page-item"><a class="page-link text-dark" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">다음</a></li>
+        </ul>
+    </nav>
+</div>
+
+
+<div class="modal fade" id="recipeModal" tabindex="-1" aria-labelledby="recipeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title fw-bold text-success" id="recipeModalLabel"><i class="fa-solid fa-utensils me-2"></i> 나만의 제로 레시피 등록하기</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="recipeForm">
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <label for="recipeTitle" class="form-label fw-bold">레시피 제목 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="recipeTitle" placeholder="예: 3분 컷 제로 단백질 쉐이크" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="recipeAuthor" class="form-label fw-bold">작성자 닉네임 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="recipeAuthor" placeholder="예: 제로푸드짱" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="recipeCategory" class="form-label fw-bold">종류/카테고리 <span class="text-danger">*</span></label>
+                            <select class="form-select" id="recipeCategory" required>
+                                <option selected disabled value="">선택</option>
+                                <option>식사/메인</option>
+                                <option>간식/베이커리</option>
+                                <option>음료/주류</option>
+                                <option>소스/드레싱</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="recipeDifficulty" class="form-label fw-bold">난이도 <span class="text-danger">*</span></label>
+                            <select class="form-select" id="recipeDifficulty" required>
+                                <option selected disabled value="">선택</option>
+                                <option>쉬움 (초보자)</option>
+                                <option>보통 (중급자)</option>
+                                <option>어려움 (숙련자)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="recipeTime" class="form-label fw-bold">소요 시간 (예: 20분)</label>
+                            <input type="text" class="form-control" id="recipeTime" placeholder="예: 20분 또는 1시간">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="recipeImage" class="form-label fw-bold">레시피 대표 이미지 (선택)</label>
+                        <input class="form-control" type="file" id="recipeImage" accept="image/*">
+                        <div class="form-text">최대 5MB 크기의 JPG, PNG 파일만 업로드 가능합니다.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="recipeContent" class="form-label fw-bold">레시피 상세 내용 <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="recipeContent" rows="8" placeholder="재료, 만드는 방법 등을 자세하게 작성해주세요." required></textarea>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">취소</button>
+                <button type="submit" form="recipeForm" class="btn btn-success rounded-pill px-4"><i class="fa-solid fa-paper-plane me-2"></i> 등록하기</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<footer class="text-center text-muted py-5 bg-light border-top">
+    <div class="container">
+        <p class="small mb-0">© 2025 Zerofood Studio. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.form-select').forEach(selectElement => {
+            selectElement.addEventListener('change', function() {
+                console.log("선택: " + this.value);
+            });
+        });
+    });
+</script>
+</body>
+</html>

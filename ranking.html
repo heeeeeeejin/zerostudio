@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zerofood Studio | 전체 제로 랭킹</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 공통 스타일 */
+        body { font-family: 'Noto Sans KR', sans-serif; color: #333; background-color: #f9fdfa; padding-top: 76px; }
+        :root { --brand-green: #4BAF50; --brand-dark: #2E7D32; }
+        .navbar { padding: 1rem 0; background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px); }
+        .navbar-brand { font-size: 24px; font-weight: 700; color: var(--brand-dark) !important; }
+        .nav-link { color: #555 !important; font-weight: 500; margin: 0 5px; }
+        .nav-link:hover { color: var(--brand-green) !important; }
+
+        /* 랭킹 헤더 */
+        .ranking-header { background-color: #EAFBF3; padding: 60px 0; margin-bottom: 50px; }
+        
+        /* 랭킹 리스트 스타일 */
+        .ranking-item { 
+            border: 1px solid #eee; 
+            border-radius: 10px; 
+            margin-bottom: 20px; 
+            padding: 15px;
+            transition: box-shadow 0.2s;
+            background: white;
+        }
+        .ranking-item:hover { 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .rank-number { 
+            font-size: 2.5rem; 
+            font-weight: 700; 
+            color: var(--brand-dark);
+            min-width: 60px;
+            text-align: center;
+        }
+        .rank-number.top3 { color: #FF4500; }
+        .product-img { width: 80px; height: 80px; object-fit: cover; border-radius: 5px; background-color: #f0f0f0;}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <i class="fa-solid fa-leaf me-2 text-success"></i>Zerofood Studio
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="guide.html">Zero 가이드</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold text-success" href="ranking.html">이달의 랭킹</a></li>
+                <li class="nav-item"><a class="nav-link" href="recipe.html">레시피</a></li>
+                <li class="nav-item"><a class="nav-link" href="store.html">제로스토어</a></li>
+                <li class="nav-item"><a class="nav-link" href="community.html">커뮤니티</a></li> 
+            </ul>
+            <a href="login.html" class="btn btn-outline-success ms-3 rounded-pill px-4">로그인</a>
+        </div>
+    </div>
+</nav>
+
+<header class="ranking-header text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-3"><i class="fa-solid fa-trophy text-warning me-2"></i> Zerofood 베스트 랭킹 (Top 10)</h1>
+        <p class="lead text-muted">사용자들의 <strong>실시간 투표와 평점</strong>을 기반으로 순위가 결정됩니다. 당신의 최애 제로템에 투표하세요!</p>
+        <div class="alert alert-info mt-4 small d-inline-block">
+            <i class="fa-solid fa-vote-yea me-2"></i> 투표 참여: 로그인 후, 1일 1회 투표에 참여할 수 있습니다.
+        </div>
+    </div>
+</header>
+
+<div class="container pb-5">
+
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h4 class="fw-bold m-0">총 <span class="text-success">25</span>개 제품</h4>
+        </div>
+        <div class="col-md-6 d-flex justify-content-end">
+            <select class="form-select form-select-sm w-auto me-3">
+                <option selected>투표순 (인기)</option>
+                <option>평점순</option>
+                <option>신상품순</option>
+            </select>
+            <select class="form-select form-select-sm w-auto">
+                <option selected>전체 카테고리</option>
+                <option>음료/탄산</option>
+                <option>간식/베이커리</option>
+                <option>소스/감미료</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="ranking-item d-flex align-items-center">
+        <div class="rank-number top3 me-4">1</div>
+        <img src="ranking_1.jpg" class="product-img me-4" alt="코크 제로 레몬맛 이미지">
+        <div class="flex-grow-1">
+            <span class="badge bg-danger mb-1">음료</span>
+            <h5 class="fw-bold mb-1">코크 제로 레몬맛</h5>
+            <div class="small text-muted mb-2">
+                <span class="text-warning"><i class="fa-solid fa-star"></i> 4.9</span> | 
+                투표수: 5,201표
+            </div>
+            <p class="small text-dark mb-0">설탕과 칼로리 없이 상쾌함만 남긴 베스트 셀러.</p>
+        </div>
+        <button class="btn btn-success rounded-pill px-4 ms-3"><i class="fa-solid fa-thumbs-up me-2"></i> 투표하기</button>
+    </div>
+
+    <div class="ranking-item d-flex align-items-center">
+        <div class="rank-number top3 me-4">2</div>
+        <img src="ranking_2.jpg" class="product-img me-4" alt="저당 초코칩 쿠키 이미지">
+        <div class="flex-grow-1">
+            <span class="badge bg-warning text-dark mb-1">베이커리</span>
+            <h5 class="fw-bold mb-1">저당 초코칩 쿠키 (말티톨 Free)</h5>
+            <div class="small text-muted mb-2">
+                <span class="text-warning"><i class="fa-solid fa-star"></i> 4.8</span> | 
+                투표수: 4,890표
+            </div>
+            <p class="small text-dark mb-0">알룰로스로 달콤함을 살린 안전한 간식.</p>
+        </div>
+        <button class="btn btn-success rounded-pill px-4 ms-3"><i class="fa-solid fa-thumbs-up me-2"></i> 투표하기</button>
+    </div>
+    
+    <div class="ranking-item d-flex align-items-center">
+        <div class="rank-number top3 me-4">3</div>
+        <img src="ranking_3.jpg" class="product-img me-4" alt="나랑드 사이다 그린 이미지">
+        <div class="flex-grow-1">
+            <span class="badge bg-info text-dark mb-1">음료</span>
+            <h5 class="fw-bold mb-1">나랑드 사이다 그린</h5>
+            <div class="small text-muted mb-2">
+                <span class="text-warning"><i class="fa-solid fa-star"></i> 4.7</span> | 
+                투표수: 4,120표
+            </div>
+            <p class="small text-dark mb-0">꾸준한 인기의 원조 제로 사이다.</p>
+        </div>
+        <button class="btn btn-success rounded-pill px-4 ms-3"><i class="fa-solid fa-thumbs-up me-2"></i> 투표하기</button>
+    </div>
+
+    <div class="ranking-item d-flex align-items-center">
+        <div class="rank-number me-4">4</div>
+        <img src="ranking_4.jpg" class="product-img me-4" alt="라이트 딸기 젤라또 이미지">
+        <div class="flex-grow-1">
+            <span class="badge bg-pink text-dark mb-1" style="background-color: #F8BBD0;">디저트</span>
+            <h5 class="fw-bold mb-1">라이트 딸기 젤라또</h5>
+            <div class="small text-muted mb-2">
+                <span class="text-warning"><i class="fa-solid fa-star"></i> 4.6</span> | 
+                투표수: 3,500표
+            </div>
+            <p class="small text-dark mb-0">낮은 칼로리로 즐기는 시원한 아이스크림.</p>
+        </div>
+        <button class="btn btn-success rounded-pill px-4 ms-3"><i class="fa-solid fa-thumbs-up me-2"></i> 투표하기</button>
+    </div>
+
+    <div class="ranking-item d-flex align-items-center">
+        <div class="rank-number me-4">5</div>
+        <img src="ranking_5.jpg" class="product-img me-4" alt="키토 통밀 식빵 이미지">
+        <div class="flex-grow-1">
+            <span class="badge bg-secondary mb-1">베이커리</span>
+            <h5 class="fw-bold mb-1">키토 통밀 식빵</h5>
+            <div class="small text-muted mb-2">
+                <span class="text-warning"><i class="fa-solid fa-star"></i> 4.5</span> | 
+                투표수: 3,010표
+            </div>
+            <p class="small text-dark mb-0">저탄수화물 식단을 위한 건강한 빵.</p>
+        </div>
+        <button class="btn btn-success rounded-pill px-4 ms-3"><i class="fa-solid fa-thumbs-up me-2"></i> 투표하기</button>
+    </div>
+    
+    <nav class="mt-5">
+        <ul class="pagination justify-content-center">
+            <li class="page-item disabled"><a class="page-link" href="#">이전</a></li>
+            <li class="page-item active"><a class="page-link bg-success border-success" href="#">1</a></li>
+            <li class="page-item"><a class="page-link text-dark" href="#">2</a></li>
+            <li class="page-item"><a class="page-link text-dark" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">다음</a></li>
+        </ul>
+    </nav>
+</div>
+
+<footer class="text-center text-muted py-5 bg-light border-top">
+    <div class="container">
+        <p class="small mb-0">© 2025 Zerofood Studio. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
